@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Regalo Especial Para Ti 💛</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: radial-gradient(ellipse at center, #1a0033 0%, #000011 50%, #000000 100%);
+            background-size: 400% 400%;
+            animation: neonBackground 8s ease-in-out infinite;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+            animation: neonOverlay 10s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes neonBackground {
+            0%, 100% {
+                background: radial-gradient(ellipse at center, #1a0033 0%, #000011 50%, #000000 100%);
+            }
+            25% {
+                background: radial-gradient(ellipse at center, #330011 0%, #110033 50%, #000000 100%);
+            }
+            50% {
+                background: radial-gradient(ellipse at center, #001133 0%, #003311 50%, #000000 100%);
+            }
+            75% {
+                background: radial-gradient(ellipse at center, #331100 0%, #110033 50%, #000000 100%);
+            }
+        }
+
+        @keyframes neonOverlay {
+            0%, 100% {
+                opacity: 1;
+                transform: rotate(0deg) scale(1);
+            }
+            33% {
+                opacity: 0.7;
+                transform: rotate(120deg) scale(1.1);
+            }
+            66% {
+                opacity: 0.9;
+                transform: rotate(240deg) scale(0.9);
+            }
+        }
+
+        .main-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Flor principal */
+        .main-flower {
+            font-size: 15em;
+            opacity: 0;
+            transform: scale(0) rotate(-180deg);
+            transition: all 3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 10;
+            text-shadow: 0 0 50px #ffd700, 0 0 100px #ffd700;
+            animation: flowerGlow 4s ease-in-out infinite alternate;
+            user-select: none;
+        }
+
+        .main-flower.show {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        @keyframes flowerGlow {
+            0% {
+                text-shadow: 0 0 30px #ffd700, 0 0 60px #ffd700, 0 0 90px #ffd700;
+                transform: scale(1) rotate(0deg);
+            }
+            100% {
+                text-shadow: 0 0 50px #ffd700, 0 0 100px #ffd700, 0 0 150px #ffd700;
+                transform: scale(1.1) rotate(5deg);
+            }
+        }
+
+        /* Botón principal */
+        .main-button {
+            position: absolute;
+            bottom: 20%;
+            background: linear-gradient(45deg, #ffd700, #ffeb3b, #ffd700);
+            background-size: 200% 200%;
+            border: none;
+            border-radius: 50px;
+            padding: 20px 40px;
+            font-size: 1.5em;
+            color: #000;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+            animation: buttonPulse 2s ease-in-out infinite, gradientMove 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+            z-index: 20;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .main-button.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .main-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.9);
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); }
+            50% { box-shadow: 0 0 50px rgba(255, 215, 0, 1); }
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Fuegos artificiales mejorados */
+        .firework {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+        }
+
+        .firework-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 5;
+        }
+
+        .mega-firework {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .firework-trail {
+            position: absolute;
+            width: 3px;
+            height: 20px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkleGlow 0.5s ease-out forwards;
+        }
+
+        @keyframes sparkleGlow {
+            0% {
+                transform: scale(0);
+                box-shadow: 0 0 10px #fff;
+            }
+            50% {
+                transform: scale(1);
+                box-shadow: 0 0 20px #fff, 0 0 30px currentColor;
+            }
+            100% {
+                transform: scale(0);
+                box-shadow: 0 0 5px #fff;
+            }
+        }
+
+        /* Pantalla de dedicatoria */
+        .dedicatoria-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 1s ease-in-out;
+            z-index: 100;
+        }
+
+        .dedicatoria-screen.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .dedicatoria-content {
+            text-align: center;
+            color: #ffd700;
+            max-width: 800px;
+            padding: 40px;
+            animation: fadeInUp 2s ease-out;
+        }
+
+        .dedicatoria-content h1 {
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px #ffd700;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        .dedicatoria-content p {
+            font-size: 1.4em;
+            line-height: 1.8;
+            margin: 20px 0;
+            opacity: 0;
+            animation: textAppear 1s ease-out forwards;
+        }
+
+        .dedicatoria-content p:nth-child(2) { animation-delay: 0.5s; }
+        .dedicatoria-content p:nth-child(3) { animation-delay: 1s; }
+        .dedicatoria-content p:nth-child(4) { animation-delay: 1.5s; }
+        .dedicatoria-content p:nth-child(5) { animation-delay: 2s; }
+        .dedicatoria-content p:nth-child(6) { animation-delay: 2.5s; }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 20px #ffd700; }
+            100% { text-shadow: 0 0 40px #ffd700, 0 0 60px #ffd700; }
+        }
+
+        @keyframes textAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart {
+            color: #ff6b6b;
+            font-size: 1.5em;
+            animation: heartbeat 2s ease-in-out infinite;
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        .close-button {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: transparent;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            font-size: 1.2em;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-button:hover {
+            background: #ffd700;
+            color: #000;
+        }
+
+        /* Controles de música */
+        .music-info {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            color: #ffd700;
+            font-size: 1.1em;
+            opacity: 0;
+            transition: opacity 1s ease;
+            z-index: 15;
+        }
+
+        .music-info.show {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-flower {
+                font-size: 10em;
+            }
+            
+            .main-button {
+                font-size: 1.2em;
+                padding: 15px 30px;
+                bottom: 15%;
+            }
+            
+            .dedicatoria-content h1 {
+                font-size: 2em;
+            }
+            
+            .dedicatoria-content p {
+                font-size: 1.1em;
+            }
+            
+            .dedicatoria-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="firework-container"></div>
+        
+        <div class="main-flower" id="mainFlower">🌻</div>
+        
+        <button class="main-button" id="mainButton">💛 Esto Es Para Ti 💛</button>
+        
+        <div class="music-info" id="musicInfo">
+            🎵 <span id="songTitle">Reproduciendo música especial...</span>
+        </div>
+        
+        <audio id="backgroundMusic" loop>
+            <!-- Canción 1 -->
+            <!-- <source src="cancion1.mp3" type="audio/mpeg"> -->
+        </audio>
+        
+        <audio id="secondMusic" loop>
+            <!-- Canción 2 para la dedicatoria -->
+            <!-- <source src="cancion2.mp3" type="audio/mpeg"> -->
+        </audio>
+    </div>
+
+    <div class="dedicatoria-screen" id="dedicatoriaScreen">
+        <button class="close-button" id="closeButton">✕ Cerrar</button>
+        <div class="dedicatoria-content">
+            <h1>💛 Para Ti, Mi Amor 💛</h1>
+            <p>En este día tan especial de las flores amarillas,</p>
+            <p>quiero que sepas que eres la luz que ilumina mi mundo.</p>
+            <span class="heart">💛</span>
+            <p>Como esta flor que florece radiante y brillante,</p>
+            <p>tu sonrisa hace que cada día sea más hermoso.</p>
+            <span class="heart">💛</span>
+            <p>Eres mi sol, mi alegría, mi todo.</p>
+            <p>Te amo más de lo que las palabras pueden expresar.</p>
+            <span class="heart">💛</span>
+            <p style="margin-top: 40px; font-size: 1.6em; color: #ffeb3b;">
+                Con todo mi amor,<br>
+                <strong>Tu persona especial 💛</strong>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let currentMusic = 1;
+        let fireworkInterval;
+        let isPlaying = false;
+
+        // Elementos
+        const mainFlower = document.getElementById('mainFlower');
+        const mainButton = document.getElementById('mainButton');
+        const musicInfo = document.getElementById('musicInfo');
+        const dedicatoriaScreen = document.getElementById('dedicatoriaScreen');
+        const closeButton = document.getElementById('closeButton');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const secondMusic = document.getElementById('secondMusic');
+        const songTitle = document.getElementById('songTitle');
+        const fireworkContainer = document.querySelector('.firework-container');
+
+        // Inicializar
+        setTimeout(() => {
+            mainFlower.classList.add('show');
+            setTimeout(() => {
+                mainButton.classList.add('show');
+                startMusic();
+            }, 2000);
+        }, 1000);
+
+        // Función para iniciar música
+        function startMusic() {
+            // backgroundMusic.play(); // Descomenta cuando tengas el archivo
+            playSimulatedMusic();
+            musicInfo.classList.add('show');
+            startFireworks();
+            isPlaying = true;
+        }
+
+        // Simulación de música (reemplaza con tu archivo real)
+        function playSimulatedMusic() {
+            console.log('🎵 Reproduciendo música...');
+            songTitle.textContent = 'Canción romántica - Flores Amarillas';
+        }
+
+        function playSecondMusic() {
+            // backgroundMusic.pause();
+            // secondMusic.play();
+            console.log('🎵 Cambiando a segunda canción...');
+            songTitle.textContent = 'Canción de dedicatoria especial';
+        }
+
+        // Fuegos artificiales mejorados
+        function createMegaFirework(x, y) {
+            const colors = [
+                '#ff0080', '#00ff80', '#8000ff', '#ff8000', 
+                '#0080ff', '#ff0040', '#40ff00', '#ff4080',
+                '#80ff40', '#4080ff', '#ffd700', '#ff69b4',
+                '#00ffff', '#ff1493', '#7fff00', '#ff6347'
+            ];
+            
+            // Crear el proyectil que sube
+            createFireworkTrail(x, y, () => {
+                // Explosión principal
+                const particles = 25 + Math.random() * 15;
+                const centerColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                for (let i = 0; i < particles; i++) {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.style.left = x + 'px';
+                    firework.style.top = y + 'px';
+                    
+                    // Colores más vibrantes con degradado
+                    const color = i < particles/2 ? centerColor : colors[Math.floor(Math.random() * colors.length)];
+                    firework.style.background = `radial-gradient(circle, ${color}, transparent)`;
+                    firework.style.color = color;
+                    
+                    const angle = (360 / particles) * i + Math.random() * 15;
+                    const velocity = 3 + Math.random() * 4;
+                    const life = 80 + Math.random() * 60;
+                    const size = 6 + Math.random() * 4;
+                    
+                    firework.style.width = size + 'px';
+                    firework.style.height = size + 'px';
+                    firework.style.setProperty('--angle', angle + 'deg');
+                    firework.style.setProperty('--velocity', velocity + 'px');
+                    firework.style.setProperty('--life', life);
+                    
+                    firework.style.animation = `megaFireworkExplosion ${life/60}s ease-out forwards`;
+                    
+                    fireworkContainer.appendChild(firework);
+                    
+                    // Crear chispas adicionales
+                    setTimeout(() => {
+                        createSparkles(
+                            x + Math.cos(angle * Math.PI/180) * velocity * life/3,
+                            y + Math.sin(angle * Math.PI/180) * velocity * life/3,
+                            color
+                        );
+                    }, life * 8);
+                    
+                    setTimeout(() => {
+                        if (firework.parentNode) {
+                            firework.remove();
+                        }
+                    }, life * 16.67);
+                }
+                
+                // Segunda explosión más pequeña
+                setTimeout(() => {
+                    createSecondaryExplosion(x, y, centerColor);
+                }, 300);
+            });
+        }
+
+        function createFireworkTrail(x, y, callback) {
+            const trail = document.createElement('div');
+            trail.className = 'firework-trail';
+            trail.style.left = x + 'px';
+            trail.style.bottom = '0px';
+            trail.style.background = `linear-gradient(to top, #ffd700, #ff6347, transparent)`;
+            trail.style.boxShadow = '0 0 10px #ffd700, 0 0 20px #ff6347';
+            trail.style.animation = `trailUp ${(window.innerHeight - y) / 200}s linear forwards`;
+            
+            fireworkContainer.appendChild(trail);
+            
+            setTimeout(() => {
+                trail.remove();
+                callback();
+            }, (window.innerHeight - y) * 2);
+        }
+
+        function createSecondaryExplosion(x, y, color) {
+            const particles = 12;
+            for (let i = 0; i < particles; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                firework.style.background = color;
+                firework.style.color = color;
+                firework.style.width = '8px';
+                firework.style.height = '8px';
+                
+                const angle = (360 / particles) * i;
+                const velocity = 1.5;
+                const life = 40;
+                
+                firework.style.setProperty('--angle', angle + 'deg');
+                firework.style.setProperty('--velocity', velocity + 'px');
+                firework.style.setProperty('--life', life);
+                firework.style.animation = `megaFireworkExplosion ${life/60}s ease-out forwards`;
+                
+                fireworkContainer.appendChild(firework);
+                
+                setTimeout(() => {
+                    if (firework.parentNode) {
+                        firework.remove();
+                    }
+                }, life * 16.67);
+            }
+        }
+
+        function createSparkles(x, y, color) {
+            const sparkleCount = 8;
+            for (let i = 0; i < sparkleCount; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = (x + Math.random() * 20 - 10) + 'px';
+                sparkle.style.top = (y + Math.random() * 20 - 10) + 'px';
+                sparkle.style.color = color;
+                sparkle.style.animationDelay = (Math.random() * 0.3) + 's';
+                
+                fireworkContainer.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    if (sparkle.parentNode) {
+                        sparkle.remove();
+                    }
+                }, 800);
+            }
+        }
+
+        function createFirework(x, y) {
+            // 30% chance de mega fuego artificial, 70% normal
+            if (Math.random() < 0.7) {
+                createMegaFirework(x, y);
+            } else {
+                createRegularFirework(x, y);
+            }
+        }
+
+        function createRegularFirework(x, y) {
+            const colors = ['#ffd700', '#ffeb3b', '#fff59d', '#ff6b6b', '#4fc3f7', '#81c784'];
+            const particles = 12;
+            
+            for (let i = 0; i < particles; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                const angle = (360 / particles) * i;
+                const velocity = 2 + Math.random() * 3;
+                const life = 60 + Math.random() * 40;
+                
+                firework.style.setProperty('--angle', angle + 'deg');
+                firework.style.setProperty('--velocity', velocity + 'px');
+                firework.style.setProperty('--life', life);
+                
+                firework.style.animation = `fireworkExplosion ${life/60}s linear forwards`;
+                
+                fireworkContainer.appendChild(firework);
+                
+                setTimeout(() => {
+                    if (firework.parentNode) {
+                        firework.remove();
+                    }
+                }, life * 16.67);
+            }
+        }
+
+        function startFireworks() {
+            fireworkInterval = setInterval(() => {
+                // Múltiples fuegos artificiales simultáneos
+                const fireworkCount = Math.random() < 0.3 ? 2 : 1;
+                
+                for (let i = 0; i < fireworkCount; i++) {
+                    setTimeout(() => {
+                        const x = 100 + Math.random() * (window.innerWidth - 200);
+                        const y = 100 + Math.random() * (window.innerHeight - 300);
+                        createFirework(x, y);
+                    }, i * 200);
+                }
+            }, 600);
+        }
+
+        function stopFireworks() {
+            clearInterval(fireworkInterval);
+        }
+
+        // Eventos
+        mainButton.addEventListener('click', () => {
+            mainButton.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                dedicatoriaScreen.classList.add('show');
+                playSecondMusic();
+                stopFireworks();
+                setTimeout(startFireworks, 1000); // Reiniciar fuegos para dedicatoria
+            }, 200);
+        });
+
+        closeButton.addEventListener('click', () => {
+            dedicatoriaScreen.classList.remove('show');
+            startMusic(); // Volver a primera canción
+        });
+
+        // Agregar animaciones de fuegos artificiales mejoradas
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fireworkExplosion {
+                0% {
+                    transform: translate(0, 0) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(
+                        calc(cos(var(--angle)) * var(--velocity) * var(--life)),
+                        calc(sin(var(--angle)) * var(--velocity) * var(--life))
+                    ) scale(0);
+                    opacity: 0;
+                }
+            }
+
+            @keyframes megaFireworkExplosion {
+                0% {
+                    transform: translate(0, 0) scale(1);
+                    opacity: 1;
+                    box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+                }
+                50% {
+                    opacity: 0.8;
+                    box-shadow: 0 0 20px currentColor, 0 0 40px currentColor, 0 0 60px currentColor;
+                }
+                100% {
+                    transform: translate(
+                        calc(cos(var(--angle)) * var(--velocity) * var(--life)),
+                        calc(sin(var(--angle)) * var(--velocity) * var(--life) + var(--life) * 0.5)
+                    ) scale(0.3);
+                    opacity: 0;
+                    box-shadow: 0 0 5px currentColor;
+                }
+            }
+
+            @keyframes trailUp {
+                0% {
+                    height: 20px;
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+                100% {
+                    height: 5px;
+                    opacity: 0;
+                    transform: translateY(-100vh);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Efecto de click en la flor
+        mainFlower.addEventListener('click', () => {
+            createFirework(
+                mainFlower.offsetLeft + mainFlower.offsetWidth / 2,
+                mainFlower.offsetTop + mainFlower.offsetHeight / 2
+            );
+        });
+
+        // Crear fuegos artificiales al mover el mouse (opcional)
+        let lastMouseMove = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastMouseMove > 500 && isPlaying && Math.random() < 0.1) {
+                createFirework(e.clientX, e.clientY);
+                lastMouseMove = now;
+            }
+        });
+
+        console.log('💛 ¡Regalo especial cargado! Haz clic en el botón cuando esté listo. 💛');
+    </script>
+</body>
+</html>
